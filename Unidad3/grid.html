@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grid Dinámico</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+margin: 20px;
+}
+.grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr); /* Tres columnas */
+gap: 10px;
+}
+.grid-item {
+background-color: #f0f0f0;
+padding: 20px;
+text-align: center;
+border: 1px solid #ccc;
+}
+button {
+margin-top: 20px;
+}
+</style>
+</head>
+<body>
+<h1>Gestión de Grid Dinámico</h1>
+<div class="grid" id="grid"></div>
+<button id="agregar">Agregar Elemento</button>
+
+<script>
+// Array de datos inicial
+const data = [
+{ id: 1, nombre: "Elemento 1" },
+{ id: 2, nombre: "Elemento 2" },
+{ id: 3, nombre: "Elemento 3" }
+];
+// Función para renderizar el grid
+function renderGrid() {
+const grid = document.getElementById("grid");
+grid.innerHTML = ""; // Limpiar el grid antes de renderizar
+data.forEach(item => {
+const div = document.createElement("div");
+div.className = "grid-item";
+div.innerHTML = `
+<p>${item.nombre}</p>
+<button class="eliminar" data-id="${item.id}">Eliminar</button>
+`;
+grid.appendChild(div);
+});
+// Añadir evento a los botones de eliminar
+document.querySelectorAll(".eliminar").forEach(button => {
+button.addEventListener("click", eliminarElemento);
+});
+}
+// Función para añadir un nuevo elemento
+function agregarElemento() {
+const nuevoId = data.length + 1; // Generar un nuevo ID
+const nuevoNombre = `Elemento ${nuevoId}`;
+data.push({ id: nuevoId, nombre: nuevoNombre }); // Añadir al array
+renderGrid(); // Volver a renderizar el grid
+}
+// Función para eliminar un elemento
+function eliminarElemento(event) {
+const id = parseInt(event.target.dataset.id); // Obtener el ID del botón
+const index = data.findIndex(item => item.id === id); // Encontrar el índice
+if (index > -1) {
+data.splice(index, 1); // Eliminar del array
+renderGrid(); // Volver a renderizar el grid
+}
+}
+// Event listener para el botón de agregar
+document.getElementById("agregar").addEventListener("click", agregarElemento);
+
+// Renderizar el grid inicial
+renderGrid();
+</script>
+</body>
+</html>
